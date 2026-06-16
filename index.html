@@ -6,10 +6,40 @@
   <meta name="theme-color" content="#000000" />
   <title>回声 · 对话式恐怖游戏</title>
   <meta name="description" content="深夜，你收到已故母亲微信发来的消息。靠回复做选择，撑住四条数值，活过这一夜。" />
+
+  <!-- 分享预览（微信/社媒发链接时的卡片） -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="回声 · 对话式恐怖游戏" />
+  <meta property="og:description" content="深夜，你收到已故母亲微信发来的消息。靠回复做选择，撑住四条数值，活过这一夜。" />
+  <meta property="og:image" content="https://plum-221.github.io/huisheng-web/assets/img/boot_room.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%230a0a0d'/%3E%3Ctext%20x='32'%20y='45'%20font-size='34'%20text-anchor='middle'%20fill='%23c0504d'%20font-family='sans-serif'%3E%E5%9B%9E%3C/text%3E%3C/svg%3E" />
+
   <link rel="stylesheet" href="runtime/wx-runtime.css" />
+  <style>
+    /* 首屏载入画面：在运行时就绪前避免黑屏 */
+    #boot-splash {
+      position: absolute; inset: 0; z-index: 999;
+      background: radial-gradient(ellipse at 50% 35%, #16161c 0%, #050507 70%, #000 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+    }
+    #boot-splash .sp-title {
+      font-size: 46px; letter-spacing: 14px; color: #d8d8da; font-weight: 600;
+      text-shadow: 0 0 24px rgba(180,30,30,.45); animation: sp-breathe 3.2s ease-in-out infinite;
+      font-family: -apple-system, "PingFang SC", sans-serif;
+    }
+    #boot-splash .sp-hint { font-size: 13px; color: #5a5a62; letter-spacing: 3px; }
+    @keyframes sp-breathe { 0%,100% { opacity: .55 } 50% { opacity: 1 } }
+  </style>
 </head>
 <body>
-  <div id="app"></div>
+  <div id="app">
+    <div id="boot-splash">
+      <div class="sp-title">回 声</div>
+      <div class="sp-hint">载入中…</div>
+    </div>
+  </div>
   <script src="runtime/wx-runtime.js"></script>
 </body>
 </html>

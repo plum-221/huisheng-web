@@ -712,44 +712,57 @@
     'data/index.js'
   ];
 
-  // 每个源文件在独立函数作用域中执行（等价小程序的模块隔离），
-  // 避免 classic <script> 顶层 const/let 互相冲突（app/chapters/StoryEngine 等）。
-  function loadScript(src, asModule, route) {
+  function fetchText(src) {
     return fetch(src).then(function (r) {
       if (!r.ok) throw new Error('加载失败: ' + src);
       return r.text();
-    }).then(function (code) {
-      if (route !== undefined) window.__route = route;
-      var mod = { exports: {} };
-      var factory = new Function('module', 'exports', 'require',
-        code + '\n//# sourceURL=' + src);
-      factory.call(window, mod, mod.exports, window.require);
-      if (asModule) registry[basename(src)] = mod.exports;
     });
+  }
+  // 在独立函数作用域中执行源文件（等价小程序的模块隔离），
+  // 避免顶层 const/let 互相冲突（app/chapters/StoryEngine 等）。
+  function execScript(code, src, asModule, route) {
+    if (route !== undefined) window.__route = route;
+    var mod = { exports: {} };
+    var factory = new Function('module', 'exports', 'require', code + '\n//# sourceURL=' + src);
+    factory.call(window, mod, mod.exports, window.require);
+    if (asModule) registry[basename(src)] = mod.exports;
+  }
+
+  function removeSplash() {
+    var s = document.getElementById('boot-splash');
+    if (s && s.parentNode) s.parentNode.removeChild(s);
   }
 
   function boot() {
     rootEl = document.getElementById('app');
     updateRpx();
-    // 全局样式 app.wxss
-    fetch('app.wxss').then(function (r) { return r.ok ? r.text() : ''; }).then(function (css) {
-      injectWxss('app', css);
-    });
 
-    var chain = Promise.resolve();
-    // 1) 模块文件（engine/data）
-    MODULE_FILES.forEach(function (f) { chain = chain.then(function () { return loadScript(f, true); }); });
-    // 2) app.js（App()）
-    chain = chain.then(function () { return loadScript('app.js', false); });
-    // 3) 页面脚本（Page()），逐个带上 route
-    APP_PAGES.forEach(function (route) {
-      chain = chain.then(function () { return loadScript(route + '.js', false, route); });
-    });
-    // 4) 启动首页
-    chain.then(function () {
+    // 待加载脚本清单（保持执行顺序：engine→data→app→pages）
+    var scripts = MODULE_FILES.map(function (f) { return { f: f, mod: true }; })
+      .concat([{ f: 'app.js', mod: false }])
+      .concat(APP_PAGES.map(function (r) { return { f: r + '.js', mod: false, route: r }; }));
+
+    // 并行抓取：所有脚本文本 + 全局样式 + 首页(boot)的 wxml/wxss（首屏提速）
+    var texts = {};
+    var jobs = scripts.map(function (s) { return fetchText(s.f).then(function (t) { texts[s.f] = t; }); });
+    jobs.push(fetch('app.wxss').then(function (r) { return r.ok ? r.text() : ''; }).then(function (c) { injectWxss('app', c); }));
+    var firstRoute = APP_PAGES[0];
+    jobs.push(Promise.all([
+      fetchText(firstRoute + '.wxml'),
+      fetch(firstRoute + '.wxss').then(function (r) { return r.ok ? r.text() : ''; })
+    ]).then(function (res) { injectWxss(firstRoute, res[1]); wxmlCache[firstRoute] = parseWxml(res[0]); }).catch(function () {}));
+
+    Promise.all(jobs).then(function () {
+      // 顺序执行（同步、极快），保证依赖与 route 关联
+      scripts.forEach(function (s) { execScript(texts[s.f], s.f, s.mod, s.route); });
       updateRpx();
-      reLaunch(APP_PAGES[0], {});
-    }).catch(function (e) { console.error(e); document.getElementById('app').innerHTML = '<pre style="color:#f88;padding:20px">启动失败：' + e.message + '</pre>'; });
+      removeSplash();
+      reLaunch(firstRoute, {});
+    }).catch(function (e) {
+      console.error(e);
+      removeSplash();
+      document.getElementById('app').innerHTML = '<pre style="color:#f88;padding:20px;white-space:pre-wrap">启动失败：' + e.message + '</pre>';
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
