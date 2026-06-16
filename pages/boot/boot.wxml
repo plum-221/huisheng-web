@@ -1,0 +1,17 @@
+<view class="boot">
+  <image class="boot-bg" src="/assets/img/boot_room.jpg" mode="aspectFill"/>
+  <view class="vignette"></view>
+  <view class="title-wrap">
+    <text class="title">回 声</text>
+    <text class="subtitle">—— 有些回信，不该收到 ——</text>
+  </view>
+
+  <view class="menu">
+    <view class="btn" bindtap="onStart">新的故事</view>
+    <view class="btn {{hasSave ? '' : 'btn-disabled'}}" bindtap="onContinue">继续（第{{saveChapter}}章）</view>
+    <view class="btn btn-sub" bindtap="onSelect">选择章节</view>
+    <view class="hint">建议：戴耳机 · 夜里玩</view>
+  </view>
+
+  <view class="flicker" wx:if="{{flicker}}"></view>
+</view>

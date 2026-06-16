@@ -1,0 +1,34 @@
+<view class="call">
+  <view class="noise"></view>
+
+  <!-- 顶部信息 -->
+  <view class="head">
+    <text class="ctype">{{phase=='active' ? '微信电话 通话中' : '微信电话'}}</text>
+    <view class="big-av" style="background:{{avatarColor}}"><text>{{avatarText}}</text></view>
+    <text class="cname">{{contactName}}</text>
+    <text class="cstate" wx:if="{{phase=='incoming'}}">邀请你语音通话…</text>
+    <text class="ctimer" wx:if="{{phase=='active'}}">{{timeStr}}</text>
+    <text class="ccount" wx:if="{{phase=='incoming' && countdown>0}}">{{countdown}}</text>
+  </view>
+
+  <!-- 通话中字幕（惊吓演出） -->
+  <view class="subtitle" wx:if="{{phase=='active' && subtitle}}"><text>{{subtitle}}</text></view>
+
+  <!-- 底部按钮 -->
+  <view class="actions" wx:if="{{phase=='incoming'}}">
+    <view class="act act-decline" bindtap="onDecline">
+      <view class="act-ico">✕</view>
+      <text class="act-label">{{declineLabel}}</text>
+    </view>
+    <view class="act act-accept" bindtap="onAccept">
+      <view class="act-ico ring">📞</view>
+      <text class="act-label">{{acceptLabel}}</text>
+    </view>
+  </view>
+  <view class="actions actions-single" wx:if="{{phase=='active'}}">
+    <view class="act act-decline" bindtap="onHangup">
+      <view class="act-ico">✕</view>
+      <text class="act-label">挂断</text>
+    </view>
+  </view>
+</view>

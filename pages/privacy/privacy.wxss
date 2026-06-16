@@ -1,0 +1,15 @@
+.page { position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: #0b0b0e; display: flex; flex-direction: column; }
+.statusbar { width: 100%; }
+.navbar { display: flex; align-items: center; justify-content: center; position: relative; }
+.nav-back { position: absolute; left: 20rpx; font-size: 56rpx; color: #d6d6da; line-height: 1; }
+.nav-title { font-size: 34rpx; font-weight: 600; color: #d6d6da; letter-spacing: 4rpx; }
+
+.body { flex: 1; min-height: 0; }
+.doc { display: flex; flex-direction: column; padding: 20rpx 44rpx calc(50rpx + env(safe-area-inset-bottom)); }
+.h { font-size: 38rpx; color: #e6e6ea; letter-spacing: 2rpx; margin: 18rpx 0 6rpx; }
+.upd { font-size: 22rpx; color: #6a6a72; margin-bottom: 24rpx; }
+.s { font-size: 30rpx; color: #c0504d; margin: 30rpx 0 10rpx; letter-spacing: 1rpx; }
+.p { font-size: 27rpx; color: #b6b6bd; line-height: 1.85; margin: 6rpx 0; }
+.li { font-size: 27rpx; color: #a6a6ad; line-height: 1.8; margin: 4rpx 0 4rpx 12rpx; }
+.b { color: #e0e0e6; }
+.foot { font-size: 23rpx; color: #6a6a72; line-height: 1.7; margin-top: 36rpx; padding-top: 20rpx; border-top: 1rpx solid #22222a; }

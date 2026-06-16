@@ -1,0 +1,48 @@
+<view class="page">
+  <view class="statusbar" style="height:{{statusBarH}}px"></view>
+  <view class="navbar" style="height:{{navBarH}}px">
+    <view class="nav-back" bindtap="onBack">‹</view>
+    <text class="nav-title">设置</text>
+  </view>
+
+  <view class="group-title">声音与震动</view>
+  <view class="group">
+    <view class="row">
+      <view class="row-main">
+        <text class="row-label">来电铃声</text>
+        <text class="row-desc">关闭后来电只震动，更适合深夜独自游玩</text>
+      </view>
+      <switch checked="{{s.ringtone}}" bindchange="onToggle" data-k="ringtone" color="#07c160"/>
+    </view>
+    <view class="row">
+      <view class="row-main"><text class="row-label">震动</text><text class="row-desc">来电、惊吓时的震动反馈</text></view>
+      <switch checked="{{s.vibrate}}" bindchange="onToggle" data-k="vibrate" color="#07c160"/>
+    </view>
+    <view class="row">
+      <view class="row-main"><text class="row-label">背景音乐</text></view>
+      <switch checked="{{s.bgm}}" bindchange="onToggle" data-k="bgm" color="#07c160"/>
+    </view>
+    <view class="row">
+      <view class="row-main"><text class="row-label">音效</text><text class="row-desc">惊吓音、心跳等</text></view>
+      <switch checked="{{s.sfx}}" bindchange="onToggle" data-k="sfx" color="#07c160"/>
+    </view>
+  </view>
+
+  <view class="group-title">游戏</view>
+  <view class="group">
+    <view class="row tap" bindtap="onReset">
+      <view class="row-main"><text class="row-label danger">清除存档，从头开始</text></view>
+      <text class="row-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="group-title">关于</view>
+  <view class="group">
+    <view class="row tap" bindtap="onPrivacy">
+      <view class="row-main"><text class="row-label">隐私保护说明</text><text class="row-desc">纯本地单机 · 不收集任何个人信息</text></view>
+      <text class="row-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="tip">耳机 + 关掉铃声，独自在夜里慢慢聊，是这个游戏最好的打开方式。</view>
+</view>

@@ -1,0 +1,86 @@
+<view class="page {{shake ? 'shake' : ''}}">
+  <view class="statusbar" style="height:{{statusBarH}}px"></view>
+
+  <!-- 导航栏：返回 + 联系人名 -->
+  <view class="navbar" style="height:{{navBarH}}px">
+    <view class="nav-back" bindtap="onBack">‹</view>
+    <text class="nav-name">{{contactName}}</text>
+    <view class="nav-more" style="right:{{capsuleGap + 6}}px">⋯</view>
+  </view>
+
+  <!-- 数值 HUD（恐怖状态条） -->
+  <view class="hud">
+    <view class="stat"><text class="stat-ico">🧠</text><view class="bar"><view class="fill fill-sanity" style="width:{{stats.sanity}}%"></view></view></view>
+    <view class="stat"><text class="stat-ico">🕯️</text><view class="bar"><view class="fill fill-yang" style="width:{{stats.yang}}%"></view></view></view>
+    <view class="stat"><text class="stat-ico">🔎</text><view class="bar"><view class="fill fill-clue" style="width:{{stats.clue}}%"></view></view></view>
+    <view class="stat battery {{stats.battery<=20 ? 'low' : ''}}"><text class="stat-ico">🔋</text><text class="batt-num">{{stats.battery}}%</text></view>
+  </view>
+
+  <!-- 消息区 -->
+  <scroll-view scroll-y class="msgs" scroll-top="{{scrollTop}}" scroll-with-animation>
+   <view id="msgbox">
+    <view class="msgs-pad"></view>
+    <block wx:for="{{messages}}" wx:key="id">
+      <!-- 系统/时间 -->
+      <view wx:if="{{item.side=='sys'}}" class="sys-line"><text>{{item.text}}</text></view>
+      <!-- 旁白/内心 -->
+      <view wx:elif="{{item.side=='narr'}}" class="narr-line"><text>{{item.text}}</text></view>
+      <!-- 对方 -->
+      <view wx:elif="{{item.side=='them'}}" class="row row-them">
+        <view class="av av-them" style="background:{{avatarColor}}"><text>{{avatarText}}</text></view>
+        <view wx:if="{{item.image}}" class="photo-bubble" bindtap="onPhoto" data-src="{{item.image}}">
+          <image class="photo-img" src="{{item.image}}" mode="widthFix"/>
+        </view>
+        <view wx:else class="bubble bubble-them {{item.creepy ? 'creepy' : ''}}"><text>{{item.text}}</text></view>
+      </view>
+      <!-- 自己 -->
+      <view wx:else class="row row-me">
+        <view class="bubble bubble-me"><text>{{item.text}}</text></view>
+        <view class="av av-me"><text>我</text></view>
+      </view>
+    </block>
+
+    <!-- 对方正在输入 -->
+    <view wx:if="{{typing}}" id="typingrow" class="row row-them">
+      <view class="av av-them" style="background:{{avatarColor}}"><text>{{avatarText}}</text></view>
+      <view class="bubble bubble-them typing"><view class="dot"></view><view class="dot"></view><view class="dot"></view></view>
+    </view>
+
+    <view id="anchor" class="anchor"></view>
+   </view>
+  </scroll-view>
+
+  <!-- 底部：选项 或 仿微信输入栏 -->
+  <view class="footer">
+    <block wx:if="{{choices.length}}">
+      <view class="choice-prompt" wx:if="{{choicePrompt}}">{{choicePrompt}}</view>
+      <view class="choice" wx:for="{{choices}}" wx:key="idx" data-idx="{{index}}" bindtap="onChoose">{{item.text}}</view>
+    </block>
+    <view wx:else class="inputbar">
+      <view class="ib-ico">😀</view>
+      <view class="ib-box">{{ inputHint }}</view>
+      <view class="ib-ico">＋</view>
+    </view>
+  </view>
+
+  <!-- 低电量 / 黑暗屏幕渐暗 -->
+  <view class="lowbatt-dim" style="opacity:{{dim}}"></view>
+  <!-- 手电光圈：开灯时叠一层中心透亮、四周渐黑的光晕 -->
+  <view wx:if="{{torchAvail && torchOn}}" class="torch-beam"></view>
+
+  <!-- 手电筒开关（停电章节）-->
+  <view wx:if="{{torchAvail}}" class="torch-btn {{torchOn ? 'on' : ''}}" bindtap="onTorch">
+    <text class="torch-ico">🔦</text>
+    <text class="torch-lbl">{{torchOn ? '关灯' : '开灯'}}</text>
+  </view>
+
+  <!-- 结局遮罩 -->
+  <view wx:if="{{ended}}" class="ending {{endingType}}">
+    <view class="ending-card">
+      <text class="ending-title">{{endingTitle}}</text>
+      <text class="ending-text">{{endingText}}</text>
+      <view class="ending-btn" bindtap="onRestart">回到开始</view>
+      <view class="ending-btn ending-next" wx:if="{{hasNext}}" bindtap="onNext">继续下一章</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,28 @@
+.call { position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: #1c2733; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 16vh 0 14vh; overflow: hidden; }
+.call { background: linear-gradient(180deg, #25323f 0%, #161d25 100%); }
+.noise { position: absolute; top: 0; right: 0; bottom: 0; left: 0; opacity: .05; pointer-events: none;
+  background-image: radial-gradient(#fff 1rpx, transparent 1rpx); background-size: 6rpx 6rpx; animation: noisemove .3s steps(2) infinite; }
+@keyframes noisemove { 50% { transform: translate(2rpx, 1rpx); } }
+
+.head { display: flex; flex-direction: column; align-items: center; z-index: 2; }
+.ctype { font-size: 26rpx; color: #9fb0c0; letter-spacing: 4rpx; margin-bottom: 60rpx; }
+.big-av { width: 180rpx; height: 180rpx; border-radius: 24rpx; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 60rpx rgba(0,0,0,.5); }
+.big-av text { color: #fff; font-size: 72rpx; }
+.cname { margin-top: 36rpx; font-size: 46rpx; color: #f2f2f2; letter-spacing: 4rpx; }
+.cstate { margin-top: 22rpx; font-size: 28rpx; color: #9fb0c0; animation: pulse 1.6s infinite; }
+.ctimer { margin-top: 22rpx; font-size: 30rpx; color: #8fa; letter-spacing: 2rpx; }
+.ccount { margin-top: 18rpx; font-size: 30rpx; color: #fa5151; }
+@keyframes pulse { 50% { opacity: .4; } }
+
+.subtitle { position: absolute; bottom: 34vh; left: 8%; right: 8%; text-align: center; z-index: 3; }
+.subtitle text { font-size: 34rpx; color: #e6c2c2; line-height: 1.7; letter-spacing: 2rpx; text-shadow: 0 0 16rpx rgba(150,0,0,.5); }
+
+.actions { width: 100%; display: flex; justify-content: space-around; align-items: center; z-index: 2; padding: 0 12%; }
+.actions-single { justify-content: center; }
+.act { display: flex; flex-direction: column; align-items: center; gap: 18rpx; }
+.act-ico { width: 130rpx; height: 130rpx; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 56rpx; }
+.act-decline .act-ico { background: #fa5151; color: #fff; }
+.act-accept .act-ico { background: #07c160; color: #fff; }
+.act-label { font-size: 26rpx; color: #c3cdd6; }
+.ring { animation: shakebtn .6s infinite; }
+@keyframes shakebtn { 0%,100%{transform:rotate(0)} 25%{transform:rotate(-12deg)} 75%{transform:rotate(12deg)} }

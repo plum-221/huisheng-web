@@ -1,0 +1,38 @@
+<view class="page">
+  <view class="statusbar" style="height:{{statusBarH}}px"></view>
+  <view class="navbar" style="height:{{navBarH}}px">
+    <view class="nav-back" bindtap="onBack">‹</view>
+    <text class="nav-title">隐私保护说明</text>
+  </view>
+
+  <scroll-view scroll-y class="body">
+    <view class="doc">
+      <text class="h">《回声》隐私保护说明</text>
+      <text class="upd">更新日期：2026-06-16</text>
+
+      <text class="p">《回声》是一款<text class="b">单机剧情游戏</text>。我们把你的隐私看得很重——简单说：这个游戏不联网，也不收集你的任何个人信息。</text>
+
+      <text class="s">一、我们不收集什么</text>
+      <text class="p">本游戏<text class="b">不收集、不存储、不上传</text>你的任何个人信息，包括但不限于：姓名、手机号、位置、通讯录、相册、摄像头、麦克风、设备标识等。游戏全程<text class="b">不发起任何网络请求</text>，不含任何第三方 SDK、不含广告、不含内购。</text>
+
+      <text class="s">二、仅保存在你手机本地的数据</text>
+      <text class="p">为了让你能续玩，游戏会把以下数据保存在<text class="b">你自己手机的本地存储</text>里，不会离开你的设备：</text>
+      <text class="li">· 游戏进度存档（当前章节、剧情数值、断点）</text>
+      <text class="li">· 设置偏好（铃声、震动、背景音乐、音效开关）</text>
+      <text class="p">你可以随时在「设置 → 清除存档」中删除这些数据。卸载小程序也会一并清除。</text>
+
+      <text class="s">三、用到的设备能力</text>
+      <text class="p">游戏仅为剧情演出使用以下能力，且不读取、不上传任何信息：</text>
+      <text class="li">· 震动：来电与惊吓桥段的震动反馈（可在设置关闭）</text>
+      <text class="li">· 音频播放：背景音乐与音效（可在设置关闭）</text>
+
+      <text class="s">四、未成年人</text>
+      <text class="p">本作含惊悚恐怖情节，建议在成年人陪同或自行斟酌后游玩。游戏不向任何人收集信息，亦不设社交互动。</text>
+
+      <text class="s">五、联系我们</text>
+      <text class="p">如对本说明有任何疑问，可通过开发者公示的联系方式与我们联系。</text>
+
+      <text class="foot">本游戏为纯本地单机体验，不收集个人信息，故不涉及个人信息的对外提供、共享或跨境传输。</text>
+    </view>
+  </scroll-view>
+</view>

@@ -1,0 +1,22 @@
+<view class="page">
+  <view class="statusbar" style="height:{{statusBarH}}px"></view>
+  <view class="navbar" style="height:{{navBarH}}px">
+    <view class="nav-back" bindtap="onBack">‹</view>
+    <text class="nav-name">选择章节</text>
+  </view>
+
+  <view class="intro">从任意一章的开头进入。每章为独立的"一夜"，数值会按本章重新开始。</view>
+
+  <view class="list">
+    <view class="ch-card" wx:for="{{list}}" wx:key="n" data-n="{{item.n}}" bindtap="onPick">
+      <view class="ch-no">第 {{item.n}} 章</view>
+      <view class="ch-body">
+        <text class="ch-title">{{item.title}}</text>
+        <text class="ch-sub">联系人 · {{item.contact}}</text>
+      </view>
+      <view class="ch-go">▶</view>
+    </view>
+  </view>
+
+  <view class="warn">⚠ 选关会从该章开头开始，覆盖当前的续玩进度。</view>
+</view>

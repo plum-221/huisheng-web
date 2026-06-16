@@ -1,0 +1,58 @@
+<view class="page">
+  <!-- 顶部透明导航 -->
+  <view class="nav" style="padding-top:{{statusBarH}}px;height:{{navBarH + statusBarH}}px">
+    <view class="nav-back" bindtap="onBack">‹</view>
+    <text class="nav-title">朋友圈</text>
+    <view class="nav-cam" bindtap="onCamera">📷</view>
+  </view>
+
+  <scroll-view scroll-y class="scroll">
+    <!-- 封面 -->
+    <view class="cover">
+      <view class="cover-img"></view>
+      <view class="me">
+        <text class="me-name">我</text>
+        <view class="me-av"><text>我</text></view>
+      </view>
+    </view>
+
+    <!-- 动态流 -->
+    <view class="feed">
+      <view class="post" wx:for="{{posts}}" wx:key="id">
+        <view class="p-av" style="background:{{item.avatarColor}}"><text>{{item.avatarText}}</text></view>
+        <view class="p-body">
+          <text class="p-name {{item.creepy ? 'creepy' : ''}}">{{item.name}}</text>
+          <text class="p-text">{{item.text}}</text>
+
+          <!-- 九宫格图（用色块模拟，避免重资源） -->
+          <view class="p-imgs imgs-{{item.imgs.length}}" wx:if="{{item.imgs.length}}">
+            <view class="p-img" wx:for="{{item.imgs}}" wx:for-item="im" wx:key="*this" style="background:{{im.c || '#111'}}">
+              <image wx:if="{{im.src}}" class="p-img-i" src="{{im.src}}" mode="aspectFill" lazy-load/>
+              <text wx:else class="p-img-tx">{{im.t}}</text>
+            </view>
+          </view>
+
+          <view class="p-meta">
+            <text class="p-time">{{item.time}}</text>
+            <text class="p-loc" wx:if="{{item.location}}">📍{{item.location}}</text>
+            <view class="p-act" bindtap="onAct" data-id="{{item.id}}">💬</view>
+          </view>
+
+          <!-- 点赞 + 评论 -->
+          <view class="p-social" wx:if="{{item.likes.length || item.comments.length}}">
+            <view class="p-likes" wx:if="{{item.likes.length}}">
+              <text class="heart">♡</text>
+              <text class="like-names">{{item.likeStr}}</text>
+            </view>
+            <view class="p-comments" wx:if="{{item.comments.length}}">
+              <view class="cmt" wx:for="{{item.comments}}" wx:for-item="c" wx:key="t">
+                <text class="cmt-name {{c.dead ? 'creepy' : ''}}">{{c.name}}</text><text class="cmt-text">：{{c.text}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="feed-end"><text>—— 没有更多了 ——</text></view>
+    </view>
+  </scroll-view>
+</view>

@@ -1,0 +1,20 @@
+.page { position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: #0b0b0e; display: flex; flex-direction: column; }
+.statusbar { width: 100%; }
+.navbar { display: flex; align-items: center; justify-content: center; position: relative; }
+.nav-back { position: absolute; left: 20rpx; font-size: 56rpx; color: #d6d6da; line-height: 1; }
+.nav-name { font-size: 34rpx; font-weight: 600; color: #d6d6da; letter-spacing: 4rpx; }
+
+.intro { color: #8a8a93; font-size: 24rpx; line-height: 1.7; padding: 16rpx 40rpx 8rpx; }
+
+.list { flex: 1; min-height: 0; overflow: auto; padding: 16rpx 32rpx; }
+.ch-card { display: flex; align-items: center; gap: 22rpx; background: #16161d; border: 1rpx solid #2a2a34;
+  border-radius: 16rpx; padding: 30rpx 26rpx; margin-bottom: 22rpx; }
+.ch-card:active { background: #1d1d26; border-color: #c0504d; }
+.ch-no { font-size: 24rpx; color: #c0504d; letter-spacing: 2rpx; flex-shrink: 0; writing-mode: vertical-rl;
+  border-right: 1rpx solid #2a2a34; padding-right: 18rpx; }
+.ch-body { flex: 1; display: flex; flex-direction: column; gap: 8rpx; }
+.ch-title { font-size: 38rpx; color: #e6e6ea; letter-spacing: 2rpx; }
+.ch-sub { font-size: 22rpx; color: #7a7a83; }
+.ch-go { font-size: 30rpx; color: #555; }
+
+.warn { color: #6a6a72; font-size: 22rpx; text-align: center; padding: 12rpx 40rpx calc(24rpx + env(safe-area-inset-bottom)); }

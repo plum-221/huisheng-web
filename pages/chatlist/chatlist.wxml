@@ -1,0 +1,82 @@
+<view class="page">
+  <!-- 自定义状态栏 + 导航栏 -->
+  <view class="statusbar" style="height:{{statusBarH}}px"></view>
+  <view class="navbar" style="height:{{navBarH}}px">
+    <text class="nav-title">{{navTitle}}</text>
+    <view class="nav-add" style="right:{{capsuleGap + 6}}px" wx:if="{{tab==0}}">＋</view>
+  </view>
+
+  <!-- 搜索框（微信/通讯录） -->
+  <view class="search" wx:if="{{tab==0 || tab==1}}">
+    <view class="search-box">
+      <text class="search-ico">🔍</text>
+      <text class="search-ph">搜索</text>
+    </view>
+  </view>
+
+  <!-- ① 微信：会话列表 -->
+  <scroll-view scroll-y class="list" wx:if="{{tab==0}}">
+    <view class="cell" wx:for="{{chats}}" wx:key="id" bindtap="onOpen" data-id="{{item.id}}">
+      <view class="avatar" style="background:{{item.color}}">
+        <text class="avatar-txt">{{item.avatarText}}</text>
+        <view class="badge" wx:if="{{item.unread}}">{{item.unread}}</view>
+      </view>
+      <view class="cell-main">
+        <view class="cell-top">
+          <text class="cell-name">{{item.name}}</text>
+          <text class="cell-time">{{item.time}}</text>
+        </view>
+        <text class="cell-preview">{{item.preview}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- ② 通讯录 -->
+  <scroll-view scroll-y class="list" wx:if="{{tab==1}}">
+    <view class="cell contact" wx:for="{{contacts}}" wx:key="id" bindtap="onContact" data-id="{{item.id}}">
+      <view class="avatar small" style="background:{{item.color}}"><text class="avatar-txt">{{item.avatarText}}</text></view>
+      <text class="cell-name">{{item.name}}</text>
+    </view>
+  </scroll-view>
+
+  <!-- ③ 发现 -->
+  <scroll-view scroll-y class="discover" wx:if="{{tab==2}}">
+    <view class="disc-group">
+      <view class="disc-row" bindtap="onMoments">
+        <text class="disc-ico">🖼️</text><text class="disc-label">朋友圈</text>
+        <view class="disc-dot" wx:if="{{momentDot}}"></view>
+        <text class="disc-arrow">›</text>
+      </view>
+    </view>
+    <view class="disc-group">
+      <view class="disc-row" bindtap="onSoon"><text class="disc-ico">📡</text><text class="disc-label">视频号</text><text class="disc-arrow">›</text></view>
+      <view class="disc-row" bindtap="onSoon"><text class="disc-ico">📷</text><text class="disc-label">扫一扫</text><text class="disc-arrow">›</text></view>
+      <view class="disc-row" bindtap="onSoon"><text class="disc-ico">🛒</text><text class="disc-label">购物</text><text class="disc-arrow">›</text></view>
+    </view>
+  </scroll-view>
+
+  <!-- ④ 我 -->
+  <scroll-view scroll-y class="discover" wx:if="{{tab==3}}">
+    <view class="profile">
+      <view class="prof-av"><text>我</text></view>
+      <view class="prof-info">
+        <text class="prof-name">我</text>
+        <text class="prof-id">微信号：lonely_{{wxid}}</text>
+      </view>
+    </view>
+    <view class="disc-group">
+      <view class="disc-row" bindtap="onSoon"><text class="disc-ico">💳</text><text class="disc-label">服务</text><text class="disc-arrow">›</text></view>
+      <view class="disc-row" bindtap="onSoon"><text class="disc-ico">⭐</text><text class="disc-label">收藏</text><text class="disc-arrow">›</text></view>
+      <view class="disc-row" bindtap="onMoments"><text class="disc-ico">🖼️</text><text class="disc-label">朋友圈</text><text class="disc-arrow">›</text></view>
+      <view class="disc-row" bindtap="onSettings"><text class="disc-ico">⚙️</text><text class="disc-label">设置</text><text class="disc-arrow">›</text></view>
+    </view>
+  </scroll-view>
+
+  <!-- 底部 tab -->
+  <view class="tabbar">
+    <view class="tab {{tab==0?'tab-on':''}}" bindtap="onTab" data-tab="0"><text class="tab-ico">💬</text><text class="tab-txt">微信</text></view>
+    <view class="tab {{tab==1?'tab-on':''}}" bindtap="onTab" data-tab="1"><text class="tab-ico">👤</text><text class="tab-txt">通讯录</text></view>
+    <view class="tab {{tab==2?'tab-on':''}}" bindtap="onTab" data-tab="2"><text class="tab-ico">🧭</text><text class="tab-txt">发现</text></view>
+    <view class="tab {{tab==3?'tab-on':''}}" bindtap="onTab" data-tab="3"><text class="tab-ico">😶</text><text class="tab-txt">我</text></view>
+  </view>
+</view>
